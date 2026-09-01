@@ -1,39 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Tambah Kategori</title>
-</head>
-<body>
-
-<h1>Tambah Kategori</h1>
+<h2>Tambah Kategori Baru</h2>
 
 <form action="{{ route('kategori.store') }}" method="POST">
-
     @csrf
-
-    <label>Nama Kategori</label>
+    
+    <div>
+        <label for="name">Nama Kategori:</label><br>
+        <input type="text" id="name" name="name" required placeholder="Masukkan nama kategori">
+    </div>
     <br>
-    <input type="text" name="name">
-
-    <br><br>
-
-    <label>Deskripsi</label>
+    <div>
+        <label for="description">Deskripsi:</label><br>
+        <textarea id="description" name="description" rows="4" placeholder="Masukkan deskripsi"></textarea>
+    </div>
     <br>
-    <textarea name="description" rows="5" cols="40"></textarea>
-
-    <br><br>
-
-    <button type="submit">
-        Simpan
-    </button>
-
+    <button type="submit">Simpan</button>
+    <a href="{{ route('kategori.index') }}">Batal</a>
 </form>
-
-<br>
-
-<a href="{{ route('kategori.index') }}">
-    Kembali
-</a>
-
-</body>
-</html>

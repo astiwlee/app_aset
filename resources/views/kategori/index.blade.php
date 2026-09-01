@@ -1,9 +1,14 @@
 <table border="1">
     <tr>
-        <th>ID</th>
+        <th>no</th>
         <th>Nama</th>
         <th>Deskripsi</th>
-        <th>Aksi</th>
+        <th>
+            <!-- Tombol Tambah ada di Header Tabel -->
+            <a href="{{ route('kategori.create') }}">
+                <button type="button">+ Tambah Kategori</button>
+            </a>
+        </th>
     </tr>
 
     @foreach ($categories as $category)
@@ -13,21 +18,22 @@
             <td>{{ $category->description }}</td>
 
             <td>
+                <!-- Tombol Edit -->
                 <a href="{{ route('kategori.edit', $category->categories_id) }}">
-                    Edit
+                    <button type="button">Edit</button>
                 </a>
 
+                <!-- Tombol Delete -->
                 <form
                     action="{{ route('kategori.destroy', $category->categories_id) }}"
                     method="POST"
                     style="display:inline;"
+                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')"
                 >
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit">
-                        Hapus
-                    </button>
+                    <button type="submit">Hapus</button>
                 </form>
             </td>
         </tr>

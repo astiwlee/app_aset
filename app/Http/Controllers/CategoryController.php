@@ -22,8 +22,8 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'description' => 'nullable',
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
         Category::create([
@@ -31,12 +31,13 @@ class CategoryController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil ditambahkan!');
     }
 
     public function edit($id)
     {
-        $category = Category::findOrFail($id);
+        // Menggunakan where agar pasti cocok dengan kolom primary key 'categories_id'
+        $category = Category::where('categories_id', $id)->firstOrFail();
 
         return view('kategori.edit', compact('category'));
     }
@@ -44,26 +45,26 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'required',
-            'description' => 'nullable',
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
-        $category = Category::findOrFail($id);
+        $category = Category::where('categories_id', $id)->firstOrFail();
 
         $category->update([
             'name' => $request->name,
             'description' => $request->description,
         ]);
 
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil diperbarui!');
     }
 
     public function destroy($id)
     {
-        $category = Category::findOrFail($id);
+        $category = Category::where('categories_id', $id)->firstOrFail();
 
         $category->delete();
 
-        return redirect()->route('kategori.index');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil dihapus!');
     }
 }
