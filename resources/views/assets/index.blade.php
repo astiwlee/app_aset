@@ -3,27 +3,28 @@
 <table border="1">
     <thead>
         <tr>
-            <th>ID</th>
+            <th>No</th>
             <th>Kode</th>
             <th>Nama</th>
             <th>Quantity</th>
             <th>Status</th>
             <th>Aksi</th>
-            <th>Tambah Asset</th>
+<th>
+  <a href="{{ route('assets.create') }}">Tambah Asset</a>
+</th>
         </tr>
     </thead>
 
     <tbody>
         @foreach ($assets as $asset)
         <tr>
-            <td>{{ $asset->aset_id }}</td>
+            <td>{{ $loop->iteration }}</td>
             <td>{{ $asset->code }}</td>
             <td>{{ $asset->name }}</td>
             <td>{{ $asset->quantity }}</td>
             <td>{{ $asset->status }}</td>
 
             <td>
-                <a href="{{ route('assets.show', $asset->aset_id) }}">Detail</a>
                 <a href="{{ route('assets.edit', $asset->aset_id) }}">Edit</a>
 
                 <form action="{{ route('assets.destroy', $asset->aset_id) }}" 
@@ -35,9 +36,6 @@
                 </form>
             </td>
 
-            <td>
-                <a href="{{ route('assets.create') }}">Tambah Asset</a>
-            </td>
         </tr>
         @endforeach
     </tbody>
