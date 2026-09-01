@@ -13,7 +13,7 @@ class LokasiController extends Controller
     public function index()
     {
         $lokasi = Lokasi::all();
-        return view('lokasi.index',compact('Lokasi'));
+        return view('lokasi.index',compact('lokasi'));
     }
 
     /**
@@ -31,6 +31,7 @@ class LokasiController extends Controller
     {
         $request->validate([
             'nama_lokasi' => 'required',
+            'ruangan' => 'required',
             'keterangan' => 'nullable',
         ]);
         lokasi::create($request->all());
@@ -42,7 +43,7 @@ class LokasiController extends Controller
      */
     public function show(string $id)
     {
-        //
+        
     }
 
     /**
@@ -50,7 +51,8 @@ class LokasiController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $lokasi = Lokasi::find($id);
+        return view('lokasi.edit',compact('lokasi'));
     }
 
     /**
@@ -58,7 +60,20 @@ class LokasiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nama_lokasi' => 'required|string|max:255',
+            'ruangan' => 'required|string|max:255',
+            'keterangan' => 'nullable',
+        ]);
+        $updatedata = Lokasi::findOrFail($id);
+        $updatedata->update([
+            'nama_lokasi' => $request->nama_lokasi,
+            'ruangan' => $request->ruangan,
+            'keterangan' => $request->keterangan,
+        ]);
+
+        return redirect()->route('lokasi.index');
+
     }
 
     /**
@@ -66,6 +81,7 @@ class LokasiController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Lokasi::where('lokasi_id',$id)->delete();
+        return redirect()->route('lokasi.index');
     }
 }

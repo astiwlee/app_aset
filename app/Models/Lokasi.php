@@ -8,5 +8,5 @@ class Lokasi extends Model
 {
     protected $table = 'lokasi';
     protected $primaryKey = 'lokasi_id';
-    protected $fillable = [ 'nama_lokasi','keterangan'];
+    protected $fillable = [ 'nama_lokasi','ruangan','keterangan'];
 }

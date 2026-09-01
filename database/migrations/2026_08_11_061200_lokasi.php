@@ -14,6 +14,7 @@ return new class extends Migration
         schema::create('lokasi',function(Blueprint $table){
             $table->BigIncrements('lokasi_id');
             $table->string('nama_lokasi');
+            $table->string('ruangan');
             $table->text('keterangan')->nullable();
             $table->timestamps();
         });
@@ -27,3 +28,8 @@ return new class extends Migration
         Schema::dropifExists('lokasi');
     }
 };
+
+
+
+
+// kalau mau tambah lantai dan gedung nanti tambahin aja jika mau lengkap, ini dibuatnya aku versi utama makannya hanya ada nama lokasi, ruangan dan keterangan
