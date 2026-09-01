@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LokasiController;
 use App\Http\Controllers\CategoryController;
-
+use App\Http\Controllers\AssetController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -22,3 +22,11 @@ Route::post('/kategori', [CategoryController::class, 'store'])->name('kategori.s
 Route::get('/kategori/{id}/edit', [CategoryController::class, 'edit'])->name('kategori.edit');
 Route::put('/kategori/{id}', [CategoryController::class, 'update'])->name('kategori.update');
 Route::delete('/kategori/{id}', [CategoryController::class, 'destroy'])->name('kategori.destroy');
+
+Route::get('/asset', [AssetController::class, 'index'])->name('assets.index');
+Route::get('/asset/create', [AssetController::class, 'create'])->name('assets.create');
+Route::post('/asset', [AssetController::class, 'store'])->name('assets.store');
+Route::get('/asset/{id}', [AssetController::class, 'show'])->name('assets.show');
+Route::get('/asset/{id}/edit', [AssetController::class, 'edit'])->name('assets.edit');
+Route::put('/asset/{id}', [AssetController::class, 'update'])->name('assets.update');
+Route::delete('/asset/{id}', [AssetController::class, 'destroy'])->name('assets.destroy');
